@@ -52,11 +52,31 @@ final class TimesheetLayout
     public const PERIOD_CELL = 'B8';
 
     /**
-     * The signature block's date lines, which the template writes as plain text.
+     * The signature block's three signers - the employee, the manager who checks
+     * the sheet and the pimkel who approves it - keyed by the profile field each
+     * name is written from. Each name sits in brackets above its own date line.
      *
-     * @var list<string>
+     * @var array<string, string>
      */
-    public const SIGNATURE_DATE_CELLS = ['B55', 'F55', 'J55'];
+    public const SIGNATURE_COLUMNS = [
+        'name' => 'B',
+        'manager_name' => 'F',
+        'pimkel_name' => 'J',
+    ];
+
+    /**
+     * The text the signature block's date lines start with, which is how the
+     * block is found when a template moves it up or down.
+     */
+    public const SIGNATURE_DATE_LABEL = 'DATE';
+
+    /**
+     * Where the signature block's names and dates sit when a template's date
+     * line cannot be found.
+     */
+    public const SIGNATURE_NAME_ROW = 54;
+
+    public const SIGNATURE_DATE_ROW = 55;
 
     /**
      * The employee block at the top of the sheet, keyed by the profile field
@@ -70,11 +90,6 @@ final class TimesheetLayout
         'name' => 'B6',
         'ntt_id' => 'B7',
     ];
-
-    /**
-     * The employee's own signature line, which carries their name in brackets.
-     */
-    public const SIGNATURE_NAME_CELL = 'B54';
 
     /**
      * The two rows the column headings sit on. A heading the template author
@@ -123,8 +138,8 @@ final class TimesheetLayout
             ...array_map(self::rowOf(...), array_values(self::PROFILE_CELLS)),
             self::rowOf(self::PERIOD_CELL),
             ...range(self::FIRST_DATA_ROW, self::LAST_DATA_ROW),
-            self::rowOf(self::SIGNATURE_NAME_CELL),
-            ...array_map(self::rowOf(...), self::SIGNATURE_DATE_CELLS),
+            self::SIGNATURE_NAME_ROW,
+            self::SIGNATURE_DATE_ROW,
         ]);
 
         sort($rows);

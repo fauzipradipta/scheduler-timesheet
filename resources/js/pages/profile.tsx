@@ -11,6 +11,8 @@ type Profile = {
     ntt_id: string;
     project_name: string;
     division: string;
+    manager_name: string;
+    pimkel_name: string;
 };
 
 type ProfileProps = {
@@ -109,7 +111,7 @@ export default function ProfilePage({ profile }: ProfileProps) {
 
                     <Card
                         title="Details"
-                        description="Your name, NTT ID, project and division are written into the header of every timesheet you download."
+                        description="Your name, NTT ID, project and division are written into the header of every timesheet you download, and your manager and pimkel into its signature block."
                     >
                         <form
                             onSubmit={handleDetails}
@@ -180,6 +182,32 @@ export default function ProfilePage({ profile }: ProfileProps) {
                                 }
                                 required
                                 error={details.errors.division}
+                            />
+                            <TextField
+                                id="manager_name"
+                                type="text"
+                                label="Manager"
+                                value={details.data.manager_name}
+                                onChange={(event) =>
+                                    details.setData(
+                                        'manager_name',
+                                        event.target.value,
+                                    )
+                                }
+                                error={details.errors.manager_name}
+                            />
+                            <TextField
+                                id="pimkel_name"
+                                type="text"
+                                label="Pimkel"
+                                value={details.data.pimkel_name}
+                                onChange={(event) =>
+                                    details.setData(
+                                        'pimkel_name',
+                                        event.target.value,
+                                    )
+                                }
+                                error={details.errors.pimkel_name}
                             />
                             <SubmitRow
                                 processing={details.processing}

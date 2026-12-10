@@ -423,6 +423,8 @@ test('the download writes the profile into the header and the signature', functi
         'ntt_id' => 'NTT000001',
         'project_name' => 'Digisales',
         'division' => 'RDL',
+        'manager_name' => 'Grace Hopper',
+        'pimkel_name' => 'Alan Turing',
     ]);
 
     uploadTemplate(templateFixture());
@@ -433,5 +435,81 @@ test('the download writes the profile into the header and the signature', functi
         ->and($cells['B5'])->toBe(': RDL')
         ->and($cells['B6'])->toBe(': Ada Lovelace')
         ->and($cells['B7'])->toBe(': NTT000001')
-        ->and($cells['B54'])->toBe('(Ada Lovelace)');
+        ->and($cells['B54'])->toBe('(Ada Lovelace)')
+        ->and($cells['F54'])->toBe('(Grace Hopper)')
+        ->and($cells['J54'])->toBe('(Alan Turing)');
+});
+
+/**
+ * The company's newer template, whose signature block sits a row lower: its
+ * names on row 55 and its date lines on row 56.
+ */
+function signersTemplateFixture(): string
+{
+    return (string) file_get_contents(base_path('tests/Fixtures/timesheet-template-signers.xlsx'));
+}
+
+/**
+ * Each cell of the downloaded sheet as it reads, with the template's untouched
+ * shared strings looked up rather than left as their index.
+ *
+ * @return array<string, string>
+ */
+function downloadedText(TestResponse $response): array
+{
+    $strings = new DOMDocument;
+    $strings->loadXML(downloadedPart($response, 'xl/sharedStrings.xml'));
+
+    $shared = [];
+
+    foreach ($strings->getElementsByTagName('si') as $item) {
+        $shared[] = $item->textContent;
+    }
+
+    $sheet = new DOMDocument;
+    $sheet->loadXML(downloadedPart($response, 'xl/worksheets/sheet1.xml'));
+
+    $cells = [];
+
+    foreach ($sheet->getElementsByTagName('c') as $cell) {
+        $text = trim($cell->textContent);
+        $cells[$cell->getAttribute('r')] = $cell->getAttribute('t') === 's' ? trim($shared[(int) $text] ?? '') : $text;
+    }
+
+    return $cells;
+}
+
+test('a signature block a row lower is found by its date line', function () {
+    $this->user->update([
+        'name' => 'Ada Lovelace',
+        'manager_name' => 'Grace Hopper',
+        'pimkel_name' => 'Alan Turing',
+    ]);
+
+    uploadTemplate(signersTemplateFixture())->assertSessionHasNoErrors();
+
+    $cells = downloadedText($this->get(route('attendance.download', ['month' => '2026-08'])));
+
+    $today = 'DATE: '.now()->format('d/m/Y');
+
+    expect($cells['B54'])->toBe('TTD PEGAWAI,')
+        ->and($cells['F54'])->toBe('DI PERIKSA OLEH,')
+        ->and($cells['J54'])->toBe('DISETUJUI OLEH,')
+        ->and($cells['B55'])->toBe('(Ada Lovelace)')
+        ->and($cells['F55'])->toBe('(Grace Hopper)')
+        ->and($cells['J55'])->toBe('(Alan Turing)')
+        ->and($cells['B56'])->toBe($today)
+        ->and($cells['F56'])->toBe($today)
+        ->and($cells['J56'])->toBe($today);
+});
+
+test('a signer the profile leaves blank keeps the template placeholder', function () {
+    $this->user->update(['manager_name' => null, 'pimkel_name' => null]);
+
+    uploadTemplate(signersTemplateFixture());
+
+    $cells = downloadedText($this->get(route('attendance.download', ['month' => '2026-08'])));
+
+    expect($cells['F55'])->toBe('( Manager )')
+        ->and($cells['J55'])->toBe('( Pimkel )');
 });

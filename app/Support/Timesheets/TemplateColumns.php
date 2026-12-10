@@ -93,7 +93,7 @@ final class TemplateColumns
     /**
      * @return array<int, string>
      */
-    private static function sharedStrings(ZipArchive $zip): array
+    public static function sharedStrings(ZipArchive $zip): array
     {
         $xml = $zip->getFromName('xl/sharedStrings.xml');
 
@@ -121,7 +121,7 @@ final class TemplateColumns
      *
      * @param  array<int, string>  $strings
      */
-    private static function textOf(DOMElement $cell, array $strings): string
+    public static function textOf(DOMElement $cell, array $strings): string
     {
         if ($cell->getAttribute('t') === 's') {
             $index = $cell->getElementsByTagNameNS(TimesheetLayout::SPREADSHEET_NAMESPACE, 'v')->item(0);

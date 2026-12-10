@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Attendance;
 use App\Models\User;
 use App\Support\HolidayCalendar;
+use App\Support\Timesheets\SignatureBlock;
+use App\Support\Timesheets\TemplateColumns;
 use App\Support\Timesheets\TimesheetLayout;
 use DOMDocument;
 use DOMElement;
@@ -259,12 +261,14 @@ class AttendanceController extends Controller
         /** The template writes its own period heading from a date serial. */
         $this->setNumber($document, $xpath, TimesheetLayout::PERIOD_CELL, $this->serialFromDate($month));
 
-        $this->fillProfile($document, $xpath, $user);
+        $signature = SignatureBlock::locate($xpath, TemplateColumns::sharedStrings($zip));
+
+        $this->fillProfile($document, $xpath, $user, $signature);
 
         $columns = $user->timesheetTemplateColumns();
 
         /** A sheet is signed on the day it is taken, whichever month it covers. */
-        foreach (TimesheetLayout::SIGNATURE_DATE_CELLS as $reference) {
+        foreach ($signature->dateCells() as $reference) {
             $this->setText($document, $xpath, $reference, 'DATE: '.now()->format('d/m/Y'));
         }
 
@@ -754,10 +758,10 @@ class AttendanceController extends Controller
     }
 
     /**
-     * Write the employee block and the employee's signature name from their
-     * profile. A detail the profile leaves blank keeps the template's own text.
+     * Write the employee block and the signers' names from the profile. A detail
+     * the profile leaves blank keeps the template's own text.
      */
-    private function fillProfile(DOMDocument $document, DOMXPath $xpath, User $user): void
+    private function fillProfile(DOMDocument $document, DOMXPath $xpath, User $user, SignatureBlock $signature): void
     {
         foreach (TimesheetLayout::PROFILE_CELLS as $field => $reference) {
             $value = trim((string) $user->getAttribute($field));
@@ -767,8 +771,12 @@ class AttendanceController extends Controller
             }
         }
 
-        if (trim($user->name) !== '') {
-            $this->setText($document, $xpath, TimesheetLayout::SIGNATURE_NAME_CELL, '('.trim($user->name).')');
+        foreach (array_keys(TimesheetLayout::SIGNATURE_COLUMNS) as $field) {
+            $value = trim((string) $user->getAttribute($field));
+
+            if ($value !== '') {
+                $this->setText($document, $xpath, $signature->nameCell($field), '('.$value.')');
+            }
         }
     }
 

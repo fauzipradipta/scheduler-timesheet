@@ -26,6 +26,8 @@ class ProfileController extends Controller
                 'ntt_id' => $user->ntt_id ?? '',
                 'project_name' => $user->project_name ?? '',
                 'division' => $user->division ?? '',
+                'manager_name' => $user->manager_name ?? '',
+                'pimkel_name' => $user->pimkel_name ?? '',
             ],
         ]);
     }
@@ -40,6 +42,8 @@ class ProfileController extends Controller
             'ntt_id' => ['required', 'string', 'max:255', Rule::unique('users', 'ntt_id')->ignore($user->id)],
             'project_name' => ['required', 'string', 'max:255'],
             'division' => ['required', 'string', 'max:255'],
+            'manager_name' => ['nullable', 'string', 'max:255'],
+            'pimkel_name' => ['nullable', 'string', 'max:255'],
         ]);
 
         $user->update($validated);

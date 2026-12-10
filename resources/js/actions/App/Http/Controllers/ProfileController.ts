@@ -79,7 +79,7 @@ edit.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     edit.form = editForm
 /**
 * @see \App\Http\Controllers\ProfileController::update
- * @see app/Http/Controllers/ProfileController.php:33
+ * @see app/Http/Controllers/ProfileController.php:35
  * @route '/profile'
  */
 export const update = (options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -94,7 +94,7 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\ProfileController::update
- * @see app/Http/Controllers/ProfileController.php:33
+ * @see app/Http/Controllers/ProfileController.php:35
  * @route '/profile'
  */
 update.url = (options?: RouteQueryOptions) => {
@@ -103,7 +103,7 @@ update.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\ProfileController::update
- * @see app/Http/Controllers/ProfileController.php:33
+ * @see app/Http/Controllers/ProfileController.php:35
  * @route '/profile'
  */
 update.patch = (options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -113,7 +113,7 @@ update.patch = (options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
 
     /**
 * @see \App\Http\Controllers\ProfileController::update
- * @see app/Http/Controllers/ProfileController.php:33
+ * @see app/Http/Controllers/ProfileController.php:35
  * @route '/profile'
  */
     const updateForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -128,7 +128,7 @@ update.patch = (options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
 
             /**
 * @see \App\Http\Controllers\ProfileController::update
- * @see app/Http/Controllers/ProfileController.php:33
+ * @see app/Http/Controllers/ProfileController.php:35
  * @route '/profile'
  */
         updateForm.patch = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -144,7 +144,7 @@ update.patch = (options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
     update.form = updateForm
 /**
 * @see \App\Http\Controllers\ProfileController::updatePassword
- * @see app/Http/Controllers/ProfileController.php:54
+ * @see app/Http/Controllers/ProfileController.php:58
  * @route '/profile/password'
  */
 export const updatePassword = (options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -159,7 +159,7 @@ updatePassword.definition = {
 
 /**
 * @see \App\Http\Controllers\ProfileController::updatePassword
- * @see app/Http/Controllers/ProfileController.php:54
+ * @see app/Http/Controllers/ProfileController.php:58
  * @route '/profile/password'
  */
 updatePassword.url = (options?: RouteQueryOptions) => {
@@ -168,7 +168,7 @@ updatePassword.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\ProfileController::updatePassword
- * @see app/Http/Controllers/ProfileController.php:54
+ * @see app/Http/Controllers/ProfileController.php:58
  * @route '/profile/password'
  */
 updatePassword.put = (options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -178,7 +178,7 @@ updatePassword.put = (options?: RouteQueryOptions): RouteDefinition<'put'> => ({
 
     /**
 * @see \App\Http\Controllers\ProfileController::updatePassword
- * @see app/Http/Controllers/ProfileController.php:54
+ * @see app/Http/Controllers/ProfileController.php:58
  * @route '/profile/password'
  */
     const updatePasswordForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -193,7 +193,7 @@ updatePassword.put = (options?: RouteQueryOptions): RouteDefinition<'put'> => ({
 
             /**
 * @see \App\Http\Controllers\ProfileController::updatePassword
- * @see app/Http/Controllers/ProfileController.php:54
+ * @see app/Http/Controllers/ProfileController.php:58
  * @route '/profile/password'
  */
         updatePasswordForm.put = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
