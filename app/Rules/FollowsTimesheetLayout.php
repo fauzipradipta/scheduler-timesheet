@@ -93,8 +93,8 @@ class FollowsTimesheetLayout implements ValidationRule
                 TimesheetLayout::PERIOD_CELL,
                 TimesheetLayout::FIRST_DATA_ROW,
                 TimesheetLayout::LAST_DATA_ROW,
-                TimesheetLayout::rowOf(TimesheetLayout::SIGNATURE_NAME_CELL),
-                TimesheetLayout::rowOf(TimesheetLayout::SIGNATURE_DATE_CELLS[0]),
+                TimesheetLayout::SIGNATURE_NAME_ROW,
+                TimesheetLayout::SIGNATURE_DATE_ROW,
             ));
         }
     }

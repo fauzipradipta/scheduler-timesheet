@@ -16,7 +16,7 @@ beforeEach(function () {
 });
 
 /**
- * @return array{name: string, email: string, ntt_id: string, project_name: string, division: string}
+ * @return array{name: string, email: string, ntt_id: string, project_name: string, division: string, manager_name: string, pimkel_name: string}
  */
 function profileFields(array $overrides = []): array
 {
@@ -26,6 +26,8 @@ function profileFields(array $overrides = []): array
         'ntt_id' => 'NTT000002',
         'project_name' => 'Payments',
         'division' => 'Engineering',
+        'manager_name' => 'Grace Hopper',
+        'pimkel_name' => 'Alan Turing',
         ...$overrides,
     ];
 }
@@ -41,6 +43,8 @@ test('the profile page shows the signed in user\'s details', function () {
                 'ntt_id' => 'NTT000001',
                 'project_name' => 'Digisales',
                 'division' => 'RDL',
+                'manager_name' => '',
+                'pimkel_name' => '',
             ])
         );
 });
@@ -56,7 +60,7 @@ test('a user can update their details', function () {
         ->assertSessionHasNoErrors()
         ->assertRedirect(route('profile.edit'));
 
-    expect($this->user->refresh()->only(['name', 'email', 'ntt_id', 'project_name', 'division']))
+    expect($this->user->refresh()->only(['name', 'email', 'ntt_id', 'project_name', 'division', 'manager_name', 'pimkel_name']))
         ->toBe(profileFields());
 });
 
@@ -81,6 +85,14 @@ test('an email or NTT ID another user holds is rejected', function () {
 test('every detail is required', function () {
     $this->patch(route('profile.update'), [])
         ->assertSessionHasErrors(['name', 'email', 'ntt_id', 'project_name', 'division']);
+});
+
+test('the manager and pimkel may be left blank', function () {
+    $this->patch(route('profile.update'), profileFields(['manager_name' => '', 'pimkel_name' => '']))
+        ->assertSessionHasNoErrors();
+
+    expect($this->user->refresh()->only(['manager_name', 'pimkel_name']))
+        ->toBe(['manager_name' => null, 'pimkel_name' => null]);
 });
 
 test('a user can change their password with the current one', function () {

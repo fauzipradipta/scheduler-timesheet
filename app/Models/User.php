@@ -20,6 +20,8 @@ use Illuminate\Support\Facades\Storage;
  * @property string|null $ntt_id
  * @property string|null $project_name
  * @property string|null $division
+ * @property string|null $manager_name
+ * @property string|null $pimkel_name
  * @property string|null $timesheet_template_path
  * @property string|null $timesheet_template_name
  * @property list<array{column: string, label: string}>|null $timesheet_template_columns
@@ -29,7 +31,7 @@ use Illuminate\Support\Facades\Storage;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['name', 'email', 'ntt_id', 'project_name', 'division', 'password'])]
+#[Fillable(['name', 'email', 'ntt_id', 'project_name', 'division', 'manager_name', 'pimkel_name', 'password'])]
 #[Hidden(['password', 'remember_token', 'timesheet_template_path'])]
 class User extends Authenticatable
 {
