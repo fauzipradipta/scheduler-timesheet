@@ -20,10 +20,11 @@ use Illuminate\Support\Facades\DB;
 return new class extends Migration
 {
     /**
-     * When the Asia/Jakarta release reached this server, in UTC, as the deploy
-     * script printed it ("Deployed ... on YYYY-MM-DD HH:MM UTC").
+     * When the Asia/Jakarta release (15553ea4) reached this server, in UTC, as
+     * the deploy's "reset: moving to origin/master" entry in the server's git
+     * reflog recorded it.
      */
-    private const DEPLOYED_AT_UTC = '';
+    private const DEPLOYED_AT_UTC = '2026-12-10 07:22:27';
 
     private const HOURS_AHEAD_OF_UTC = 7;
 
@@ -37,10 +38,6 @@ return new class extends Migration
         /** A fresh database has nothing written in UTC. */
         if (! DB::table('attendances')->exists()) {
             return;
-        }
-
-        if (self::DEPLOYED_AT_UTC === '') {
-            throw new RuntimeException('Set DEPLOYED_AT_UTC to the time the Asia/Jakarta release was deployed before running this migration.');
         }
 
         $this->shift(self::DEPLOYED_AT_UTC);
